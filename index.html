@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Geodetski obrasci</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="claude:search" content="Interaktivni trigonometrijski obrazac br. 19 za računanje poligonskog vlaka. Poznate koordinate, kutovi i duljine upisuju se u tablicu koja izgleda kao papirnati obrazac, a smjerni kutovi, koordinatne razlike i koordinate računaju se sami.">
+<style>
+:root{--bg:#fff;--ink:#111;--auto:#0b4a8f;--fix:#b3261e;--in:#fff6cc;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#15171a;--ink:#e8e8e8;--auto:#8cc2ff;--fix:#ff8a7e;--in:#3a351c;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#15171a;--ink:#e8e8e8;--auto:#8cc2ff;--fix:#ff8a7e;--in:#3a351c;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;padding:12px;background:var(--bg);color:var(--ink);font:14px/1.35 Calibri,Carlito,system-ui,sans-serif}
+h1{font-size:1.15rem;font-weight:400;text-align:center;margin:0 0 8px}
+select,button{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--ink);padding:7px 10px;margin:0 4px 8px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;border:3px solid var(--ink);font-variant-numeric:tabular-nums;margin:auto}
+th,td{border:1px solid var(--ink);padding:0;text-align:center;font-weight:400}
+thead th{padding:4px}
+thead tr:last-child th{border-bottom-width:3px}
+.v{writing-mode:vertical-rl;transform:rotate(180deg);margin:auto}
+tbody tr,tbody td{height:26px}
+input{font:inherit;color:var(--ink);background:var(--in);border:0;text-align:center;width:100%;height:36px;padding:0 2px}
+.a{width:38px}.p{width:44px}.d{width:76px}.k{width:96px}.s{width:20px}.r{width:84px}
+output{color:var(--auto);display:block;white-space:nowrap;padding:0 3px}
+small{color:var(--fix);display:block;font-size:11px;line-height:1.1;white-space:nowrap}
+#msg{min-height:3em}
+#tb1 td{height:28px;min-width:28px}#tb1 input{height:28px}#tb1 tr.top td{border-top:3px double var(--ink)}#tb1 .gap{min-width:14px;border-width:0 3px}#tb1 button{padding:2px 8px;margin:2px}#tb1 .a{width:36px}#tb1 .k{width:76px}
+.ok{display:block;width:100%;margin:10px 0 0;background:var(--ink);color:var(--bg);font-weight:700}
+button:disabled,select:disabled{opacity:.4}
+[hidden]{display:none!important}
+.bar{display:flex;flex-wrap:wrap;gap:4px}.bar>*{margin:0 0 6px}
+#ename{width:auto;flex:1;min-width:140px;border:1px solid var(--ink);height:auto}
+#tabs{border-bottom:2px solid var(--ink);margin-bottom:10px}
+#tabs .on{background:var(--ink);color:var(--bg)}
+#tb8 td{height:28px;min-width:30px}#tb8 input{height:28px}#tb8 tr.top td{border-top:3px double var(--ink)}
+#tb8 output{padding:0 6px}
+.f td{vertical-align:top;padding:4px 2px}.f output,.f span{display:block;height:20px;line-height:20px}.f span{text-align:right}.f input{height:26px}
+</style>
+</head>
+<body>
+<div class="bar" id="ebar"><select id="esel" aria-label="Odabir elaborata"></select><input id="ename" aria-label="Naziv elaborata"><button id="edel">Obriši</button></div>
+<div class="bar"><button id="enew">Novi Elaborat</button></div>
+<div class="bar" id="tabs"></div>
+<div class="bar" id="pick" hidden><button data-new="1">T.O. br. 1</button><button data-new="19">T.O. br. 19</button><button data-new="8">T.O. br. 8</button></div>
+<div class="bar" id="fbar"><button id="fdel">Ukloni obrazac</button></div>
+<section id="s19">
+<h1>Trigonometrijski obrazac br. 19</h1>
+<p>Ako elaborat ima T.O. 8, točke i smjerni kutovi prepisuju se automatski (plava polja mijenjajte u T.O. 8).</p>
+<select id="type" aria-label="Vrsta vlaka"><option value="auto">Automatski prepoznaj</option><option value="con">Umetnuti vlak</option><option value="clo">Zatvoreni vlak</option><option value="open">Slijepi vlak</option></select>
+<button id="add">+ točka</button><button id="del">− točka</button><button id="ex">Primjer</button><button id="clr">Očisti</button>
+<p>Upisujte u žuta polja, ostalo se računa samo. Tablicu povucite ulijevo za ostale stupce.</p>
+<div class="scroll"><table>
+<thead>
+<tr><th rowspan="2"><div class="v">Broj vlaka</div><th rowspan="2"><div class="v">Broj tačke</div><th colspan="3">Prelomni i<br>vezni uglovi<th colspan="3">Direkcioni<br>uglovi<th rowspan="2">Dužine<th colspan="4">Koordinatne razlike<th colspan="2">Koordinate<th rowspan="2"><div class="v">Broj tačke</div></tr>
+<tr><th>°<th>′<th>″<th>°<th>′<th>″<th>±<th>Δy<th>±<th>Δx<th>Y<th>X</tr>
+</thead>
+<tbody id="tb"></tbody>
+</table></div>
+<button class="ok" id="ok19">Potvrdi</button>
+<p id="msg" aria-live="polite"></p>
+</section>
+<section id="s1">
+<h1>Trigonometrijski obrazac br. 1</h1>
+<div class="bar"><button id="add1">+ stajalište / girus</button><button id="del1">− stajalište</button><button id="ex1">Primjer</button><button id="clr1">Očisti</button></div>
+<p>Lijevo upišite očitanja, desno se računa nakon potvrde. Prvi redak je početni smjer. Ako ga na kraju ponovno opažate, dodajte redak s istom točkom.</p>
+<div class="scroll"><table><thead><tr><th rowspan="2">Datum<br>i sat<th rowspan="2">Stajalište<br>Girus<th rowspan="2">Vizurna<br>točka<th colspan="3">I položaj<br>durbina<th colspan="3">II položaj<br>durbina<th rowspan="3" class="gap"><th colspan="3">Sredina<br>iz I i II<th colspan="3">Reducirana<br>sredina<th rowspan="2">2c =<br>II − I<th colspan="2">Kontrole<th rowspan="2">Primjedbe</tr><tr><th>°<th>′<th>″<th>°<th>′<th>″<th>°<th>′<th>″<th>°<th>′<th>″<th>zatvaranje<th>od sredine<br>girusa</tr><tr><th>1<th>2<th>3<th colspan="3">4<th colspan="3">5<th colspan="3">6<th colspan="3">7<th>8<th colspan="2">9<th>10</tr></thead><tbody id="tb1"></tbody></table></div>
+<button class="ok" id="ok1">Potvrdi</button>
+<p id="msg1" aria-live="polite"></p>
+</section>
+<section id="s8">
+<h1>Trigonometrijski obrazac br. 8</h1>
+<div class="bar"><button id="add8">+ smjerni kut</button><button id="del8">− smjerni kut</button><button id="ex8">Primjer</button><button id="clr8">Očisti</button></div>
+<p>Upišite točke i koordinate u žuta polja: gornji red je Tb, drugi Ta.</p>
+<div class="scroll"><table><thead><tr><th>T<sub>b</sub><br>T<sub>a</sub><th>Y<sub>b</sub><br>Y<sub>a</sub><br>ΔY<br>ΔX+ΔY<th>X<sub>b</sub><br>X<sub>a</sub><br>ΔX<br>ΔX−ΔY<th colspan="3">tg ν = ΔY/ΔX<br>ν<th colspan="3">tg(ν+45°) = (ΔX+ΔY)/(ΔX−ΔY)<br>ν+45°<th>Duljina<br>d</tr></thead><tbody id="tb8"></tbody></table></div>
+<button class="ok" id="ok8">Potvrdi</button>
+<p id="msg8" aria-live="polite"></p>
+</section>
+<script>
+const $=id=>document.getElementById(id);
+const blank=kind=>kind==='1'?{b:[2,2],v:{}}:kind==='19'?{type:'con',k:2,v:{}}:{n:2,v:{}};
+let DB={list:[],e:0},S=blank('19');
+try{const d=JSON.parse(localStorage.getItem('to-elab'));if(d&&d.list)DB=d;else{const o=JSON.parse(localStorage.getItem('to19b'));if(o&&o.v&&Object.keys(o.v).length)DB={list:[{name:'Elaborat 1',forms:[{kind:'19',S:o}],f:0}],e:0}}}catch(e){}
+const save=()=>{try{localStorage.setItem('to-elab',JSON.stringify(DB))}catch(e){}};
+function roles(){const r=['A','B'];for(let i=1;i<=S.k;i++)r.push('T'+i);if(S.type==='open')r.push('K');else r.push('C','D');return r}
+const known=r=>r==='A'||r==='B'||(S.type==='con'&&(r==='C'||r==='D'));
+const hasAngle=r=>r!=='A'&&r!=='D'&&r!=='K';
+const defName=r=>S.type==='clo'&&r==='C'?'B':S.type==='clo'&&r==='D'?'A':r==='K'?'T'+(S.k+1):r;
+const inp=(key,cls,label,ph)=>'<input class="'+cls+'" data-k="'+key+'" aria-label="'+label+'" placeholder="'+(ph||'')+'" inputmode="'+(key[0]==='n'||key==='vlak'?'text':'decimal')+'">';
+const out=(id,cls)=>'<output class="'+(cls||'')+'" id="'+id+'"></output>';
+function draw(){
+ if(!S.ok&&(S.mode||'auto')==='auto')S.type='con';
+ const linked=link();save();
+ $('type').value=S.mode||'auto';
+ const R=roles(),n=R.length,H=2*n,rows=Array.from({length:H},()=>[[],[],[]]);
+ rows[0][0].push('<td rowspan="'+H+'">'+inp('vlak','p','Broj vlaka'));
+ R.forEach((r,i)=>{
+  const c=rows[2*i];
+  c[0].push('<td rowspan="2">'+inp('n_'+r,'p','Broj tačke',defName(r)));
+  c[0].push(hasAngle(r)?[0,1,2].map(j=>'<td rowspan="2">'+inp('b'+j+'_'+r,'a','Ugao na '+defName(r))).join(''):'<td rowspan="2"><td rowspan="2"><td rowspan="2">');
+  c[2].push(['y','x'].map(a=>'<td rowspan="2">'+(known(r)?inp(a+'_'+r,'k',a.toUpperCase()+' tačke '+defName(r),a.toUpperCase()):out(a+i,'r'))).join('')+'<td rowspan="2">'+out('m'+i));
+ });
+ for(let i=0;i<n-1;i++){
+  const span=i?2:3,c=rows[i?2*i+1:0][1],leg=i>0&&i<=S.k+1;
+  c.push(['g','u','s'].map(a=>'<td rowspan="'+span+'">'+out(a+i,'a')).join('')
+  +'<td rowspan="'+span+'">'+(leg?inp('d_'+R[i],'d','Dužina od '+defName(R[i])):'')
+  +['sy','vy','sx','vx'].map(a=>'<td rowspan="'+span+'">'+(leg?out(a+i,a[0]==='s'?'s':'r'):'')).join(''));
+ }
+ rows[H-1][1].push('<td colspan="8">');
+ const lab=(...a)=>a.map(t=>'<span>'+t+'</span>').join(''),vals=(...a)=>a.map(id=>out(id)).join('');
+ const foot='<tr class="f"><td colspan="2">'+lab('I =','T =','fβ =')+'<td colspan="3">'+vals('bI','bT','bF')+'<td colspan="3">'+lab('[D] =')+'<td>'+vals('D')+'<td colspan="2">'+vals('yI','yT','yF','fd')+inp('dop','d','Dopušteno odstupanje Δ u metrima','Δ =')+'<td colspan="2">'+vals('xI','xT','xF')+'<td colspan="3">'+lab('&nbsp;')+'</tr>';
+ $('tb').innerHTML=rows.map(r=>'<tr>'+r.map(x=>x.join('')).join('')+'</tr>').join('')+foot;
+ $('tb').querySelectorAll('input').forEach(el=>{el.value=S.v[el.dataset.k]||'';if(linked.includes(el.dataset.k)){el.readOnly=true;el.style.background='transparent';el.style.color='var(--auto)'}el.oninput=()=>{const k=el.dataset.k,m=/^b([012])_/.exec(k);
+  if(m){const t=el.value.replace(',','.'),max=m[1]==='0'?360:60;
+   if(!/^\d*(\.\d*)?$/.test(t)||+t>=max){el.value=S.v[k]||'';$('msg').textContent=m[1]==='0'?'Stupnjevi moraju biti od 0 do 359.':'Minute i sekunde moraju biti manje od 60.';return}}
+  S.v[k]=el.value;save()}});
+ lock('tb',['type','add','del'],'ok19');
+ if(S.ok)return calc();
+ $('msg').textContent='Upišite podatke i pritisnite Potvrdi.';
+}
+function num(key,what){const t=String(S.v[key]||'').trim().replace(',','.');if(!t||!isFinite(+t))throw what;return +t}
+const norm=d=>((d%360)+360)%360,rad=d=>d*Math.PI/180;
+function azim(a,b){const y=b[0]-a[0],x=b[1]-a[1];if(!y&&!x)throw'Orijentacijske tačke ne smiju se poklapati';return norm(Math.atan2(y,x)*180/Math.PI)}
+function setAz(i,d){const t=Math.round(d*3600)%1296000;$('g'+i).value=Math.floor(t/3600);$('u'+i).value=String(Math.floor(t/60)%60).padStart(2,'0');$('s'+i).value=String(t%60).padStart(2,'0')}
+function put(id,val,fix){const e=$(id);if(!e)return;e.textContent='';if(fix){const s=document.createElement('small');s.textContent=fix;e.append(s)}e.append(val)}
+function calc(){
+ document.querySelectorAll('output').forEach(o=>o.textContent='');
+ const R=roles(),n=R.length,open=S.type==='open';
+ try{
+  const P=r=>[num('y_'+r,'Upišite Y za '+defName(r)),num('x_'+r,'Upišite X za '+defName(r))];
+  const A=P('A'),B=P('B'),C=S.type==='con'?P('C'):B,D=S.type==='con'?P('D'):A;
+  if(S.type==='clo'){[[n-2,B],[n-1,A]].forEach(([i,p])=>{put('y'+i,p[0].toFixed(3));put('x'+i,p[1].toFixed(3))})}
+  const start=azim(A,B);setAz(0,start);
+  const st=R.filter(hasAngle);
+  const beta=st.map(r=>{const w='Dopunite ugao na '+defName(r)+' (° ′ ″)';const a=[0,1,2].map(j=>num('b'+j+'_'+r,w));if(a[0]<0||a[0]>=360||a[1]<0||a[1]>=60||a[2]<0||a[2]>=60)throw w;return a[0]+a[1]/60+a[2]/3600});
+  const m=S.k+1;
+  const d=R.slice(1,m+1).map(r=>{const w='Upišite dužinu od '+defName(r),v=num('d_'+r,w);if(v<=0)throw w;return v});
+  let fb=0;
+  if(!open)fb=norm(azim(C,D)-beta.reduce((a,b)=>norm(a+b-180),start)+180)-180;
+  let nu=start;
+  const az=beta.map(b=>nu=norm(nu+b+fb/beta.length-180));
+  az.forEach((a,i)=>setAz(i+1,a));
+  if(!open)st.forEach((r,i)=>{const td=$('tb').querySelector('[data-k="b2_'+r+'"]').parentNode;td.querySelector('small')?.remove();const s=document.createElement('small');s.textContent=(fb/beta.length*3600).toFixed(1)+'″';td.append(s)});
+  const dy=d.map((v,i)=>v*Math.sin(rad(az[i]))),dx=d.map((v,i)=>v*Math.cos(rad(az[i])));
+  const sum=a=>a.reduce((x,y)=>x+y,0),L=sum(d);
+  const fy=open?0:C[0]-B[0]-sum(dy),fx=open?0:C[1]-B[1]-sum(dx);
+  let y=B[0],x=B[1];
+  const dmsSum=v=>{const t=Math.round(v*3600);return Math.floor(t/3600)+'° '+String(Math.floor(t/60)%60).padStart(2,'0')+'′ '+String(t%60).padStart(2,'0')+'″'};
+  const sg=v=>(v<0?'':'+')+v.toFixed(3),I=sum(beta);
+  put('D',L.toFixed(3));put('bI',dmsSum(I));put('yI','I = '+sg(sum(dy)));put('xI','I = '+sg(sum(dx)));
+  if(!open){
+   put('bT',dmsSum(I+fb));put('bF',(fb<0?'':'+')+(fb*3600).toFixed(1)+'″');
+   put('yT','T = '+sg(C[0]-B[0]));put('yF','fy = '+sg(fy));put('xT','T = '+sg(C[1]-B[1]));put('xF','fx = '+sg(fx));
+   put('fd','fd = '+Math.hypot(fy,fx).toFixed(3));
+  }
+  d.forEach((v,i)=>{
+   const cy=fy*v/L,cx=fx*v/L,j=i+1;
+   put('sy'+j,dy[i]<0?'−':'+');put('sx'+j,dx[i]<0?'−':'+');
+   put('vy'+j,Math.abs(dy[i]).toFixed(3),open?'':(cy<0?'':'+')+cy.toFixed(3));
+   put('vx'+j,Math.abs(dx[i]).toFixed(3),open?'':(cx<0?'':'+')+cx.toFixed(3));
+   y+=dy[i]+cy;x+=dx[i]+cx;
+   if(!known(R[j+1])&&$('y'+(j+1))){put('y'+(j+1),y.toFixed(3));put('x'+(j+1),x.toFixed(3))}
+  });
+  R.forEach((r,i)=>put('m'+i,S.v['n_'+r]||defName(r)));
+  const fd=Math.hypot(fy,fx),dop=parseFloat(String(S.v.dop||'').replace(',','.'));
+  $('msg').textContent=open?'Slijepi vlak nema kontrole odstupanja.':dop>0?(fd<=dop?'fd je u granicama dopuštenog Δ.':'PAŽNJA: fd je veći od dopuštenog Δ!'):'Za provjeru upišite Δ na dnu tablice (prije potvrde).';
+  $('msg').textContent={con:'Umetnuti vlak. ',clo:'Zatvoreni vlak. ',open:'Slijepi vlak. '}[S.type]+$('msg').textContent;
+  return true;
+ }catch(e){document.querySelectorAll('td>small').forEach(s=>s.remove());$('msg').textContent=String(e)+'.'}
+}
+$('type').onchange=e=>{S.mode=e.target.value;S.type=S.mode==='auto'?'con':S.mode;S.ok=0;save();draw()};
+$('add').onclick=()=>{S.k++;save();draw()};
+$('del').onclick=()=>{if(S.k>0){S.k--;save();draw()}};
+let armed=false;
+$('clr').onclick=e=>{if(!armed){armed=true;e.target.textContent='Sigurno?';setTimeout(()=>{armed=false;e.target.textContent='Očisti'},3000);return}armed=false;e.target.textContent='Očisti';S.v={};S.ok=0;save();draw()};
+const E=()=>DB.list[DB.e];
+function draw8(){
+ let h='';
+ for(let i=0;i<S.n;i++){
+  const I=(k,c,l)=>'<input class="'+c+'" data-k="'+k+i+'" aria-label="'+l+'" inputmode="'+(k[0]==='t'?'text':'decimal')+'">',o=(k,c)=>'<output class="'+(c||'')+'" id="'+k+i+'"></output>';
+  h+='<tr class="top"><td>'+I('tb','p','Točka Tb')+'<td>'+I('yb','k','Yb')+'<td>'+I('xb','k','Xb')+'<td colspan="3" rowspan="2">'+o('tg')+'<td colspan="3" rowspan="2">'+o('tg45')+'<td rowspan="4">'+o('dd')
+  +'<tr><td>'+I('ta','p','Točka Ta')+'<td>'+I('ya','k','Ya')+'<td>'+I('xa','k','Xa')
+  +'<tr><td><td>'+o('dy')+'<td>'+o('dx')+['g','m','s','G','M','Z'].map(k=>'<td rowspan="2">'+o(k)).join('')
+  +'<tr><td><td>'+o('pl')+'<td>'+o('mi');
+ }
+ $('tb8').innerHTML=h;
+ $('tb8').querySelectorAll('input').forEach(el=>{el.value=S.v[el.dataset.k]||'';el.oninput=()=>{S.v[el.dataset.k]=el.value;save()}});
+ lock('tb8',['add8','del8'],'ok8');
+ if(S.ok)calc8();
+ $('msg8').textContent=S.ok?'Potvrđeno.':'Upišite podatke i pritisnite Potvrdi.';
+}
+function dmsTo(ids,d,i){const t=Math.round(d*3600)%1296000;[Math.floor(t/3600)+'°',String(Math.floor(t/60)%60).padStart(2,'0')+'′',String(t%60).padStart(2,'0')+'″'].forEach((v,j)=>$(ids[j]+i).value=v)}
+function calc8(){
+ $('tb8').querySelectorAll('output').forEach(o=>o.value='');
+ for(let i=0;i<S.n;i++){
+  const v=['yb','xb','ya','xa'].map(k=>{const t=String(S.v[k+i]||'').trim().replace(',','.');return t?+t:NaN});
+  if(!v.every(isFinite))continue;
+  const y=v[0]-v[2],x=v[1]-v[3];if(!y&&!x)continue;
+  const nu=norm(Math.atan2(y,x)*180/Math.PI),p=x+y,m=x-y,q=(a,b)=>Math.abs(b)<1e-9?'∞':(a/b).toFixed(6);
+  [['dy',y],['dx',x],['pl',p],['mi',m],['dd',Math.hypot(y,x)]].forEach(([k,n])=>$(k+i).value=n.toFixed(3));
+  $('tg'+i).value=q(y,x);$('tg45'+i).value=q(p,m);
+  dmsTo(['g','m','s'],nu,i);dmsTo(['G','M','Z'],norm(Math.atan2(p,m)*180/Math.PI),i);
+ }
+}
+function show(){
+ const e=E();$('ebar').hidden=!e;$('pick').hidden=true;
+ $('esel').replaceChildren(...DB.list.map((x,i)=>new Option(x.name||'Bez naziva',i)));
+ if(e){$('esel').value=DB.e;$('ename').value=e.name}
+ const f=e&&e.forms[e.f];
+ $('tabs').hidden=!e;
+ $('tabs').replaceChildren(...(e?e.forms:[]).map((x,i)=>{const b=document.createElement('button');b.textContent='T.O. '+x.kind+' ('+(i+1)+')';if(i===e.f)b.className='on';b.onclick=()=>{e.f=i;save();show()};return b}));
+ if(e){const b=document.createElement('button');b.textContent='+';b.setAttribute('aria-label','Dodaj obrazac');b.onclick=()=>$('pick').hidden=!$('pick').hidden;$('tabs').append(b)}
+ $('fbar').hidden=!f;$('s19').hidden=!f||f.kind!=='19';$('s8').hidden=!f||f.kind!=='8';$('s1').hidden=!f||f.kind!=='1';$('tb1').innerHTML='';
+ $('tb').innerHTML='';$('tb8').innerHTML='';
+ if(f){S=f.S;f.kind==='19'?draw():f.kind==='1'?draw1():draw8()}
+ save();
+}
+function twice(btn,fn){let t;btn.onclick=()=>{if(t){clearTimeout(t);t=0;btn.textContent=btn.dataset.l;fn();return}btn.dataset.l=btn.textContent;btn.textContent='Sigurno?';t=setTimeout(()=>{t=0;btn.textContent=btn.dataset.l},3000)}}
+$('enew').onclick=()=>{DB.list.push({name:'Elaborat '+(DB.list.length+1),forms:[],f:0});DB.e=DB.list.length-1;show()};
+$('esel').onchange=e=>{DB.e=+e.target.value;show()};
+$('ename').oninput=e=>{E().name=e.target.value;$('esel').options[DB.e].text=e.target.value||'Bez naziva';save()};
+twice($('edel'),()=>{DB.list.splice(DB.e,1);DB.e=0;show()});
+twice($('fdel'),()=>{const e=E();e.forms.splice(e.f,1);e.f=0;show()});
+document.querySelectorAll('[data-new]').forEach(b=>b.onclick=()=>{const e=E();e.forms.push({kind:b.dataset.new,S:blank(b.dataset.new)});e.f=e.forms.length-1;show()});
+$('add8').onclick=()=>{S.n++;save();draw8()};
+$('del8').onclick=()=>{if(S.n>1){S.n--;save();draw8()}};
+function link8(){
+ const src=E()&&E().forms.filter(f=>f.kind==='8').pop(),done=[];
+ if(!src)return done;
+ const o=src.S.v,blocks=[['A','B']];if(S.type==='con')blocks.push(['C','D']);
+ blocks.forEach((pair,i)=>{
+  if(i>=src.S.n||!['ya','xa','yb','xb'].every(k=>String(o[k+i]||'').trim()))return;
+  pair.forEach((r,j)=>{const p=j?'b':'a';[['y_','y'],['x_','x'],['n_','t']].forEach(([to,from])=>{const val=o[from+p+i];if(val){S.v[to+r]=val;done.push(to+r)}else delete S.v[to+r]})});
+ });
+ return done;
+}
+function lock(tb,ids,btn){
+ if(S.ok)$(tb).querySelectorAll('input').forEach(el=>el.readOnly=true);
+ ids.forEach(i=>$(i).disabled=!!S.ok);$(btn).textContent=S.ok?'Uredi':'Potvrdi';
+}
+const has=k=>String(S.v[k]||'').trim()!=='',val=k=>+String(S.v[k]).trim().replace(',','.');
+function detect(){
+ const cd=['y_C','x_C','y_D','x_D'].filter(has).length;
+ if(cd===4)return val('y_C')===val('y_B')&&val('x_C')===val('x_B')&&val('y_D')===val('y_A')&&val('x_D')===val('x_A')?'clo':'con';
+ if(cd)throw'Dopunite koordinate točaka C i D ili ih sve ostavite prazne.';
+ return['b0_C','b1_C','b2_C'].some(has)?'clo':'open';
+}
+$('ok19').onclick=()=>{
+ if(S.ok){S.ok=0;draw();return}
+ const before=S.type;
+ if((S.mode||'auto')==='auto'){link();try{S.type=detect()}catch(e){$('msg').textContent=e;return}}
+ S.ok=1;
+ if(!draw()){const m=$('msg').textContent;S.ok=0;S.type=before;draw();$('msg').textContent=m}
+ save();
+};
+$('ok8').onclick=()=>{
+ if(S.ok){S.ok=0;draw8();return}
+ let full=0;
+ for(let i=0;i<S.n;i++){
+  const keys=['ya','xa','yb','xb'].map(k=>k+i),c=keys.filter(has);
+  if(!c.length)continue;
+  if(c.length<4||!c.every(k=>isFinite(val(k)))||(val('ya'+i)===val('yb'+i)&&val('xa'+i)===val('xb'+i))){$('msg8').textContent='Provjerite koordinate u '+(i+1)+'. bloku.';return}
+  full++;
+ }
+ if(!full){$('msg8').textContent='Upišite koordinate za barem jedan smjerni kut.';return}
+ S.ok=1;save();draw8();
+};
+const dirDeg=(v,pre,id)=>{const a=[0,1,2].map(k=>{const t=String(v[pre+k+'_'+id]||'').trim().replace(',','.');return t===''?NaN:+t});return a.every(isFinite)?a[0]+a[1]/60+a[2]/3600:NaN};
+const half=d=>norm(d+180)-180;
+function girus(v,i,n){
+ const r=[];let z;
+ for(let j=0;j<n;j++){
+  const id=i+'_'+j,I=dirDeg(v,'a',id),II=dirDeg(v,'b',id),p=String(v['vp_'+id]||'').trim();
+  if(!isFinite(I)||!isFinite(II)){r.push(null);continue}
+  const c=half(II-180-I),mean=norm(I+c/2);if(j===0)z=mean;
+  r.push({p,c,mean,red:z===undefined?NaN:norm(mean-z)});
+ }
+ return r;
+}
+const same=(a,b)=>String(a||'').trim().toLowerCase()===String(b||'').trim().toLowerCase();
+function allGirus(){
+ return(E()?E().forms:[]).filter(f=>f.kind==='1').flatMap(f=>f.S.b.map((n,i)=>({st:f.S.v['st_'+i],rows:girus(f.S.v,i,n),o:f.S,i})));
+}
+function angle(st,back,fwd){
+ const vals=[];
+ allGirus().forEach(g=>{if(!same(g.st,st))return;const find=p=>g.rows.find(r=>r&&same(r.p,p)),a=find(back),b=find(fwd);if(a&&b)vals.push(norm(b.mean-a.mean))});
+ if(!vals.length)return NaN;
+ return norm(vals[0]+vals.reduce((t,x)=>t+half(x-vals[0]),0)/vals.length);
+}
+function link1(){
+ const R=roles(),nm=r=>S.v['n_'+r]||defName(r),done=[],loose=S.type==='con'&&!['y_C','x_C','y_D','x_D'].some(has);
+ R.forEach((r,i)=>{
+  if(!hasAngle(r))return;
+  let a=angle(nm(r),nm(R[i-1]),nm(R[i+1]));
+  if(loose&&!isFinite(a)&&r==='C')a=angle(nm('B'),nm(R[i-1]),nm('A'));
+  if(loose&&!isFinite(a)&&R[i+1]==='C')a=angle(nm(r),nm(R[i-1]),'T'+(S.k+1));
+  if(!isFinite(a))return;
+  const t=Math.round(a*36000)%12960000;
+  [Math.floor(t/36000),Math.floor(t/600)%60,(t%600)/10].forEach((x,k)=>{S.v['b'+k+'_'+r]=String(x);done.push('b'+k+'_'+r)});
+ });
+ return done;
+}
+function link(){return link8().concat(link1())}
+function draw1(){
+ let h='';
+ S.b.forEach((n,i)=>{
+  const I=(k,c,l,t)=>'<input class="'+c+'" data-k="'+k+'" aria-label="'+l+'" placeholder="'+(t?l:'')+'" inputmode="'+(c==='a'?'decimal':'text')+'">';
+  for(let j=0;j<n;j++){
+   const id=i+'_'+j,o=k=>'<td><output id="'+k+id+'"></output>';
+   h+='<tr class="'+(j?'':'top')+'">'+(j?'':'<td rowspan="'+n+'">'+I('dt_'+i,'k','Datum i sat')+'<td rowspan="'+n+'">'+I('st_'+i,'k','Stajalište',1)+I('gi_'+i,'k','Girus',1)+'<br><button data-r="'+i+'" data-d="1" aria-label="Dodaj vizuru">+</button><button data-r="'+i+'" data-d="-1" aria-label="Ukloni vizuru">−</button>')
+   +'<td>'+I('vp_'+id,'p','Vizurna točka')+['a','b'].map(f=>[0,1,2].map(k=>'<td>'+I(f+k+'_'+id,'a',(f==='a'?'I':'II')+' položaj')).join('')).join('')
+   +'<td class="gap">'+['m0','m1','m2','r0','r1','r2','cc','kz','ks'].map(o).join('')+'<td>'+I('pr_'+id,'k','Primjedbe');
+  }
+ });
+ $('tb1').innerHTML=h;
+ $('tb1').querySelectorAll('input').forEach(el=>{el.value=S.v[el.dataset.k]||'';el.oninput=()=>{
+  const k=el.dataset.k,m=/^[ab]([012])_/.exec(k);
+  if(m){const t=el.value.replace(',','.'),max=m[1]==='0'?360:60;if(!/^\d*(\.\d*)?$/.test(t)||+t>=max){el.value=S.v[k]||'';$('msg1').textContent='Stupnjevi moraju biti manji od 360, a minute i sekunde manje od 60.';return}}
+  S.v[k]=el.value;save()}});
+ $('tb1').querySelectorAll('button').forEach(b=>{b.disabled=!!S.ok;b.onclick=()=>{const i=+b.dataset.r;S.b[i]=Math.max(2,S.b[i]+ +b.dataset.d);save();draw1()}});
+ lock('tb1',['add1','del1'],'ok1');
+ $('msg1').textContent=S.ok?'Potvrđeno.':'Upišite očitanja i pritisnite Potvrdi.';
+ if(S.ok)calc1();
+}
+function calc1(){
+ const all=allGirus();
+ S.b.forEach((n,i)=>{
+  const rows=girus(S.v,i,n);
+  rows.forEach((r,j)=>{
+   if(!r)return;const id=i+'_'+j,sec=x=>(x<0?'':'+')+(x*3600).toFixed(1)+'″';
+   dmsTo(['m0','m1','m2'],r.mean,id);if(isFinite(r.red))dmsTo(['r0','r1','r2'],r.red,id);
+   $('cc'+id).value=sec(r.c);
+   if(j&&rows[0]&&same(r.p,rows[0].p))$('kz'+id).value=sec(half(r.red));
+   const others=all.filter(g=>same(g.st,S.v['st_'+i])&&g.rows[0]&&same(g.rows[0].p,rows[0]&&rows[0].p)).map(g=>g.rows.find((q,k)=>k===j&&q&&same(q.p,r.p))).filter(Boolean);
+   if(j&&others.length>1){const d=others.reduce((t,q)=>t+half(q.red-r.red),0)/others.length;$('ks'+id).value=sec(-d)}
+  });
+ });
+}
+$('add1').onclick=()=>{S.b.push(2);save();draw1()};
+$('del1').onclick=()=>{if(S.b.length>1){S.b.pop();save();draw1()}};
+$('ok1').onclick=()=>{
+ if(S.ok){S.ok=0;draw1();return}
+ let full=0;
+ for(let i=0;i<S.b.length;i++){
+  const rows=girus(S.v,i,S.b[i]),started=rows.some(Boolean)||has('st_'+i);
+  if(!started)continue;
+  if(!has('st_'+i)||rows.some((r,j)=>!r||!has('vp_'+i+'_'+j))){$('msg1').textContent='Dopunite stajalište, točke i očitanja u '+(i+1)+'. skupini.';return}
+  full++;
+ }
+ if(!full){$('msg1').textContent='Upišite barem jedno stajalište.';return}
+ S.ok=1;save();draw1();
+};
+function scenario(){
+ const rnd=(a,b)=>a+Math.random()*(b-a),int=(a,b)=>Math.floor(rnd(a,b+1)),r2=v=>Math.round(v*100)/100;
+ const go=(p,az,d)=>[r2(p[0]+d*Math.sin(rad(az))),r2(p[1]+d*Math.cos(rad(az)))];
+ const B=[int(2000,8000),int(2000,8000)],ab=rnd(0,360),A=go(B,ab+180,rnd(150,300));
+ const a1=ab+rnd(-70,70),a2=a1+rnd(-70,70),a3=a2+rnd(-70,70);
+ const d1=r2(rnd(80,220)),d2=r2(rnd(80,220)),T=go(B,a1,d1),C=go(T,a2,d2),D=go(C,a3,rnd(150,300));
+ const az=(p,q)=>norm(Math.atan2(q[0]-p[0],q[1]-p[1])*180/Math.PI);
+ const beta=[[A,B,T],[B,T,C],[T,C,D]].map(([p,q,r])=>Math.round(norm(az(q,r)-az(p,q)+180)*3600)+int(-6,6));
+ return{A,B,C,D,d:[r2(d1+rnd(-.03,.03)),r2(d2+rnd(-.03,.03))],beta,z:beta.map(()=>int(5,900)),c:beta.map(()=>[2*int(-8,8),2*int(-8,8)])};
+}
+function sample(kind){
+ const e=E();
+ if(!e.ex||e.used.includes(kind)){e.ex=scenario();e.used=[]}
+ e.used.push(kind);return e.ex;
+}
+const sx=t=>{t=((t%1296000)+1296000)%1296000;return[Math.floor(t/3600),Math.floor(t/60)%60,t%60].map(String)};
+$('ex').onclick=()=>{
+ const x=sample('19'),v={d_B:String(x.d[0]),d_T1:String(x.d[1])};
+ ['A','B','C','D'].forEach(r=>{v['y_'+r]=x[r][0].toFixed(2);v['x_'+r]=x[r][1].toFixed(2)});
+ ['B','T1','C'].forEach((r,i)=>sx(x.beta[i]).forEach((q,k)=>v['b'+k+'_'+r]=q));
+ Object.assign(S,{type:'con',mode:'auto',ok:0,k:1,v});save();draw();
+};
+$('ex8').onclick=()=>{
+ const x=sample('8'),v={};
+ [['A','B'],['C','D']].forEach((pair,i)=>pair.forEach((t,j)=>{const p=j?'b':'a';v['t'+p+i]=t;v['y'+p+i]=x[t][0].toFixed(2);v['x'+p+i]=x[t][1].toFixed(2)}));
+ Object.assign(S,{n:2,v,ok:0});save();draw8();
+};
+$('ex1').onclick=()=>{
+ const x=sample('1'),v={};
+ [['B','A','T1'],['T1','B','C'],['C','T1','D']].forEach(([st,back,fwd],i)=>{
+  v['st_'+i]=st;v['gi_'+i]='1';v['vp_'+i+'_0']=back;v['vp_'+i+'_1']=fwd;
+  [x.z[i],x.z[i]+x.beta[i]].forEach((m,j)=>{const h=x.c[i][j]/2;[['a',m-h],['b',m+648000+h]].forEach(([f,t])=>sx(t).forEach((q,k)=>v[f+k+'_'+i+'_'+j]=q))});
+ });
+ Object.assign(S,{b:[2,2,2],v,ok:0});save();draw1();
+};
+twice($('clr8'),()=>{Object.assign(S,{v:{},ok:0});save();draw8()});
+twice($('clr1'),()=>{Object.assign(S,{v:{},ok:0});save();draw1()});
+show();
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>
